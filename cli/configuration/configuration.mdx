@@ -546,6 +546,15 @@ All cycles are served by a single **`ironbee-devtools`** compose MCP server, cus
   The legacy per-cycle keys (`browserDevTools`, `nodeDevTools`, `pythonDevTools`, `backendDevTools`, `androidDevTools`, `terminalDevTools`) still exist for back-compat but **no longer feed the compose server** - use `ironbeeDevTools` to customize the one server that serves every cycle.
 </Info>
 
+### Attach DevTools to an existing Chromium browser
+
+Set `BROWSER_CDP_ENDPOINT_URL` in the environment of the DevTools MCP server to attach the browser tools to a Chromium instance you already manage. For a hosted browser, pass the complete browser-level `wss://` address, including its path and query parameters. Supply credential-bearing URLs through your MCP process environment and keep them out of committed configuration.
+
+Browser tools open a tab in the attached Chrome. Use a browser dedicated to the verification run if it needs its own sign-in state. When the MCP client disconnects, check the browser provider's lifecycle to see when compute stops and which tabs remain open.
+
+For an example of obtaining a hosted browser-level address and reconnecting after a pause, see the [Cloudbrowser CDP connection guide](https://cloudbrowser.tv/docs/connections).
+
+
 ---
 
 ## Automatic pipeline keys
